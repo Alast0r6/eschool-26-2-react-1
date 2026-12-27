@@ -1,8 +1,12 @@
 function BookCard( {book, onChange} ) {
     const handleDecrease = () => {
+        onChange({qty: Math.max(0, book.qty - 1)});
+    };
+    
+    const handleIncrease = () => {
         onChange({qty: book.qty + 1});
     };
-
+    
     const handleTypeChange = (newType) => {
         if (newType === 'paper') {
             onChange({type: 'paper', cover:book.cover || 'soft'});
